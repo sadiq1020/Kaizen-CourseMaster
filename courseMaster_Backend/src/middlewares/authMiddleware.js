@@ -1,8 +1,9 @@
 // middleware to authenticate JWT tokens
 
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
-const authMiddleware = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
   const header = req.headers.authorization;
   if (!header) {
     return res.status(401).json({ message: "Not authorized" });
@@ -12,7 +13,11 @@ const authMiddleware = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded; // { id, role }
+    const user = await User.findById(decoded.id).select("role isBanned");
+    if (!user || user.isBanned) {
+      return res.status(401).json({ message: "Access denied" });
+    }
+    req.user = { id: decoded.id, role: user.role };
     next();
   } catch {
     return res.status(401).json({ message: "Invalid or expired token" });
