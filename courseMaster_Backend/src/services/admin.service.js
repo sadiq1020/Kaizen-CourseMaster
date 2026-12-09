@@ -104,8 +104,8 @@ const reviewAssignment = async (id, payload, adminId) => {
 const getAnalytics = async () => {
   // Get enrollments grouped by date (last 30 days)
   const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-  thirtyDaysAgo.setHours(0, 0, 0, 0);
+  thirtyDaysAgo.setUTCDate(thirtyDaysAgo.getUTCDate() - 30);
+  thirtyDaysAgo.setUTCHours(0, 0, 0, 0);
 
   const enrollments = await Enrollment.find({
     createdAt: { $gte: thirtyDaysAgo }
@@ -122,13 +122,13 @@ const getAnalytics = async () => {
   const chartData = [];
   for (let i = 29; i >= 0; i--) {
     const date = new Date();
-    date.setDate(date.getDate() - i);
-    date.setHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - i);
+    date.setUTCHours(0, 0, 0, 0);
     const dateStr = date.toISOString().split('T')[0];
 
     // Format date for display (e.g., "Jan 15")
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const displayDate = `${monthNames[date.getMonth()]} ${date.getDate()}`;
+    const displayDate = `${monthNames[date.getUTCMonth()]} ${date.getUTCDate()}`;
 
     chartData.push({
       date: dateStr,
