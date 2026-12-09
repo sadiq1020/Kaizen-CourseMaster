@@ -183,6 +183,90 @@ const seedDatabase = async () => {
       ],
     });
 
+    const course4 = await Course.create({
+      title: "UI/UX Design Masterclass with Figma & Design Systems",
+      description: "Learn user research, wireframing, prototyping, auto-layout, and scalable design systems in Figma.",
+      instructorName: "Sadman Sakib",
+      price: 3500,
+      category: "UI/UX Design",
+      tags: ["Figma", "UI/UX", "Design System", "Prototyping"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-04-01") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: Design Thinking & Figma Foundations",
+          lessons: [
+            {
+              title: "Lesson 1: Frames, Auto Layout & Components",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              quiz: [
+                {
+                  question: "Which Figma feature lets elements resize automatically with content?",
+                  options: ["Constraints", "Auto Layout", "Slice", "Mask"],
+                  correctIndex: 1,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
+    const course5 = await Course.create({
+      title: "DevOps, Docker & Kubernetes Fundamentals",
+      description: "Containerize applications with Docker, automate CI/CD pipelines, and orchestrate workloads with Kubernetes.",
+      instructorName: "Hasin Hayder",
+      price: 6000,
+      category: "DevOps",
+      tags: ["Docker", "Kubernetes", "CI/CD", "Linux", "Cloud"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-05-01") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: Containers & Dockerfiles",
+          lessons: [
+            {
+              title: "Lesson 1: Building & Running Docker Images",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              assignmentPrompt: "Write a multi-stage Dockerfile for a Node.js API and push the configuration to GitHub.",
+            },
+          ],
+        },
+      ],
+    });
+
+    const course6 = await Course.create({
+      title: "Software Quality Assurance & Test Automation",
+      description: "Master manual testing, bug reporting, API testing with Postman, and end-to-end automation with Playwright.",
+      instructorName: "Nayan Rahman",
+      price: 3000,
+      category: "SQA",
+      tags: ["SQA", "Testing", "Playwright", "Postman", "Automation"],
+      batches: [
+        { name: "Batch 1 (2026)", startDate: new Date("2026-05-15") },
+      ],
+      syllabus: [
+        {
+          title: "Module 1: QA Fundamentals & Bug Life Cycle",
+          lessons: [
+            {
+              title: "Lesson 1: Writing Effective Bug Reports & Test Cases",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+              quiz: [
+                {
+                  question: "What does a good bug report always include?",
+                  options: ["Only a title", "Steps to reproduce, expected vs actual result", "Source code rewrite", "Database password"],
+                  correctIndex: 1,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
     console.log("Seeding Enrollments...");
     const lesson1Id = course1.syllabus[0].lessons[0]._id;
 
