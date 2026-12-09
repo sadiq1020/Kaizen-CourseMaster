@@ -46,9 +46,12 @@ export default function CoursesSection() {
     };
 
     useEffect(() => {
-        fetchCourses();
+        const timer = setTimeout(() => {
+            fetchCourses();
+        }, search ? 300 : 0);
+        return () => clearTimeout(timer);
         // eslint-disable-next-line
-    }, [page, sort, category, tags]);
+    }, [page, sort, category, tags, search]);
 
     const onSearchSubmit = (e) => {
         e.preventDefault();
@@ -59,7 +62,7 @@ export default function CoursesSection() {
     // reset page when filters change
     useEffect(() => {
         setPage(1);
-    }, [sort, category, tags]);
+    }, [sort, category, tags, search]);
 
     return (
         <div className="space-y-6">
