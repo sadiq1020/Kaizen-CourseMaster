@@ -27,9 +27,10 @@ const enrollCourse = async (studentId, courseId, batchId = null) => {
 };
 
 const getMyEnrollments = async (studentId) => {
-  return Enrollment.find({ student: studentId })
+  const enrollments = await Enrollment.find({ student: studentId })
     .populate("course", "title instructorName price category tags")
     .sort({ createdAt: -1 });
+  return enrollments.filter((e) => e.course);
 };
 
 const completeLesson = async (enrollId, lessonId, studentId) => {
