@@ -10,7 +10,7 @@ export default function CoursesSection() {
     const { user } = useSelector((state) => state.auth);
     const [courses, setCourses] = useState([]);
     const [totalPages, setTotalPages] = useState(1);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     // query states

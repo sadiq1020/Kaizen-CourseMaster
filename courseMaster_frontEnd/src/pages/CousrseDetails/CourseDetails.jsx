@@ -66,7 +66,7 @@ export default function CourseDetails() {
         }
     }, [success, navigate, dispatch]);
 
-    if (detailLoading) {
+    if (detailLoading || (!courseError && !currentCourse)) {
         return (
             <div className="flex justify-center items-center min-h-[60vh]">
                 <span className="loading loading-spinner loading-lg"></span>
