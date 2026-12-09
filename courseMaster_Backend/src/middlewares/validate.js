@@ -5,9 +5,10 @@ const validate = (schema) => (req, res, next) => {
     req.body = schema.parse(req.body);
     next();
   } catch (err) {
+    const issues = err.issues || err.errors || [];
     return res.status(400).json({
-      message: "Validation error",
-      errors: err.errors,
+      message: issues[0]?.message || "Validation error",
+      errors: issues,
     });
   }
 };
