@@ -19,9 +19,11 @@ const getCourses = async (query) => {
   const filter = {};
 
   if (search && typeof search === "string") {
+    const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const safeSearch = escapeRegex(search);
     filter.$or = [
-      { title: { $regex: search, $options: "i" } },
-      { instructorName: { $regex: search, $options: "i" } },
+      { title: { $regex: safeSearch, $options: "i" } },
+      { instructorName: { $regex: safeSearch, $options: "i" } },
     ];
   }
 
