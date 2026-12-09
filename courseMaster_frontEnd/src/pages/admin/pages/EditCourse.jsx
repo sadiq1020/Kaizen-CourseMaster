@@ -599,6 +599,7 @@ export default function EditCourse() {
                                                                             setForm({ ...form, syllabus: newSyllabus });
                                                                         }}
                                                                         placeholder="Enter question"
+                                                                        required
                                                                         className="input input-bordered input-sm mb-2"
                                                                     />
 
@@ -625,6 +626,7 @@ export default function EditCourse() {
                                                                                         setForm({ ...form, syllabus: newSyllabus });
                                                                                     }}
                                                                                     placeholder={`Option ${optIdx + 1}`}
+                                                                                    required
                                                                                     className="input input-bordered input-sm flex-1"
                                                                                 />
                                                                             </div>
